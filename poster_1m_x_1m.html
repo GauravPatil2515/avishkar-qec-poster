@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aavishkar 2026 - Adaptive Continual Learning of GNN Decoders for QEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1000mm 1000mm; margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1000mm; height: 1000mm; }
+  body {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: #faf7f2;
+    color: #1e293b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    width: 1000mm; height: 1000mm; padding: 13mm 15mm 12mm;
+    display: grid;
+    grid-template-rows: 27mm 86mm 1fr 13mm;
+    gap: 7mm;
+    background: #faf7f2;
+  }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .ic { width: 7mm; height: 7mm; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 2mm; }
+  .brand { display: flex; align-items: center; gap: 4mm; }
+  .brand-mark { width: 15mm; height: 15mm; border-radius: 4mm; background: #ea580c; color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 1mm 3mm rgba(234,88,12,.28); }
+  .brand-mark .ic { width: 9mm; height: 9mm; }
+  .brand b { display: block; font-size: 22pt; font-weight: 900; color: #0c0a09; line-height: 1.05; }
+  .brand span { display: block; font-size: 11.5pt; font-weight: 700; color: #78716c; margin-top: 1mm; }
+  .metas { display: flex; align-items: center; gap: 3.5mm; }
+  .pill-o { background: #ea580c; color: #fff; border-radius: 4mm; padding: 2.2mm 5.5mm; font-size: 13pt; font-weight: 800; }
+  .slot { background: #fff; border: 1.5px solid #e7e5e4; border-radius: 4mm; padding: 2.2mm 5mm; font-size: 13pt; font-weight: 800; color: #1c1917; min-width: 46mm; text-align: center; }
+
+  /* ---------- TITLE ---------- */
+  .title {
+    background: #fff; border: 1.5px solid #f2ece4; border-left: 7mm solid #ea580c;
+    border-radius: 5mm; padding: 6mm 8mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  }
+  .title h1 { font-size: 31pt; font-weight: 900; color: #0f172a; line-height: 1.16; letter-spacing: -.5px; max-width: 78%; }
+  .title h1 em { color: #ea580c; font-style: normal; }
+  .title .sub { font-size: 13.5pt; color: #475569; font-weight: 700; margin-top: 3mm; }
+  .chipbox {
+    width: 52mm; height: 52mm; flex: none; border-radius: 7mm;
+    background: linear-gradient(145deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fed7aa;
+    box-shadow: 0 0 14mm rgba(249,115,22,.28), inset 0 0 8mm rgba(255,255,255,.9);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5mm;
+    color: #ea580c;
+  }
+  .chipbox .ic { width: 25mm; height: 25mm; stroke-width: 1.5; }
+  .chipbox span { font-size: 10.5pt; font-weight: 900; letter-spacing: .4mm; }
+
+  /* ---------- GRID ---------- */
+  .main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7mm; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 7mm; min-height: 0; }
+  .card {
+    background: #fff; border: 1.5px solid #f2ece4; border-radius: 5mm;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    padding: 6mm 7mm; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .sec {
+    display: inline-flex; align-items: center; gap: 2.5mm; align-self: flex-start;
+    background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 999px;
+    padding: 1.5mm 4.5mm 1.5mm 1.5mm; margin-bottom: 5mm; flex: none;
+  }
+  .sec .n {
+    width: 9.5mm; height: 9.5mm; border-radius: 50%; background: #fff;
+    border: 1.5px solid #ea580c; color: #ea580c; font-size: 12pt; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sec b { font-size: 15.5pt; font-weight: 900; color: #ea580c; letter-spacing: -.1mm; white-space: nowrap; }
+  .sec .mini { font-size: 10.5pt; font-weight: 800; color: #9a3412; background: #ffedd5; padding: .8mm 2.5mm; border-radius: 3mm; margin-left: 1mm; }
+
+  .lead { font-size: 18pt; line-height: 1.35; font-weight: 700; color: #1e293b; }
+  p, li { font-size: 16pt; line-height: 1.36; color: #475569; }
+  b, strong { color: #1e293b; }
+  .o { color: #ea580c; font-weight: 900; }
+  .g { color: #15803d; font-weight: 900; }
+  .mut { color: #64748b; }
+  .tiny { font-size: 12.5pt; line-height: 1.3; color: #64748b; }
+  .note { font-size: 13pt; line-height: 1.32; color: #64748b; margin-top: 3mm; }
+  .callout { background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 3mm; padding: 3.5mm 4.5mm; margin-top: 4mm; font-size: 14.5pt; line-height: 1.35; color: #7c2d12; }
+  .callout.plain { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+
+  .irow { display: grid; grid-template-columns: 13mm 1fr; gap: 3mm; align-items: start; margin-top: 4mm; }
+  .iico { width: 13mm; height: 13mm; border-radius: 3mm; background: #fff7ed; border: 1.5px solid #ffedd5; color: #ea580c; display: flex; align-items: center; justify-content: center; }
+  .iico .ic { width: 7.5mm; height: 7.5mm; }
+  .irow b { display: block; font-size: 16.5pt; font-weight: 800; line-height: 1.2; }
+  .irow span { display: block; font-size: 14pt; line-height: 1.3; color: #475569; margin-top: .8mm; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 3.5mm; }
+  .fpill { background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 999px; padding: 1.8mm 4mm; font-size: 13.5pt; font-weight: 800; color: #9a3412; }
+  .fpill.green { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+  .feature { display: flex; align-items: center; gap: 2.5mm; font-size: 14.5pt; font-weight: 700; color: #334155; margin-top: 2.5mm; }
+  .feature .ic { width: 5.5mm; height: 5.5mm; color: #16a34a; stroke-width: 2.6; }
+
+  /* 8D stacks */
+  .eight { display: flex; flex-direction: column; gap: 2.6mm; margin-top: 1mm; }
+  .epill { display: grid; grid-template-columns: 11mm 1fr auto; align-items: center; gap: 3mm; background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 3mm; padding: 2.2mm 3.5mm; }
+  .letter { width: 10mm; height: 10mm; border-radius: 2.5mm; background: #ea580c; color: #fff; font-size: 13pt; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .epill .name { font-size: 15.5pt; font-weight: 800; color: #1e293b; }
+  .epill .desc { font-size: 12.5pt; color: #64748b; text-align: right; }
+
+  /* flow */
+  .flow { display: flex; align-items: stretch; gap: 2mm; margin-top: 2mm; }
+  .node { flex: 1; background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 3.5mm; padding: 4mm 2mm; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2mm; }
+  .node .ic { width: 9mm; height: 9mm; color: #ea580c; }
+  .node b { font-size: 14.5pt; font-weight: 900; color: #1e293b; line-height: 1.15; }
+  .node span { font-size: 11.5pt; color: #64748b; line-height: 1.2; }
+  .arrow { align-self: center; color: #ea580c; width: 7mm; height: 7mm; flex: none; }
+  .loop { margin-top: 3.5mm; background: #ffedd5; border-radius: 999px; padding: 2.6mm 4mm; text-align: center; font-size: 14pt; font-weight: 900; color: #9a3412; }
+
+  /* 4-step grid */
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 1mm; }
+  .step { background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 3mm; padding: 4mm; }
+  .step .sn { font-size: 11pt; font-weight: 900; color: #ea580c; letter-spacing: .4mm; }
+  .step b { display: block; font-size: 15.5pt; font-weight: 900; margin: 1.5mm 0; color: #1e293b; }
+  .step span { font-size: 12.5pt; color: #475569; line-height: 1.3; display: block; }
+
+  /* CL split */
+  .split { display: grid; grid-template-columns: 1fr 10mm 1fr; align-items: stretch; gap: 2mm; margin-top: 1mm; }
+  .half { background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 3mm; padding: 4mm; }
+  .half b { display: block; font-size: 15pt; font-weight: 900; color: #ea580c; line-height: 1.15; }
+  .half p { font-size: 13pt; line-height: 1.34; margin-top: 2mm; }
+  .plus { display: flex; align-items: center; justify-content: center; font-size: 28pt; font-weight: 900; color: #ea580c; }
+
+  /* table */
+  table { width: 100%; border-collapse: collapse; margin-top: 1mm; }
+  th { background: #fff7ed; color: #9a3412; font-size: 12.5pt; text-transform: uppercase; text-align: left; padding: 2.4mm 3mm; border-bottom: 1.5px solid #ffedd5; }
+  td { padding: 2.4mm 3mm; font-size: 14.5pt; color: #334155; border-bottom: 1px solid #f2ece4; }
+  td:last-child { text-align: right; font-weight: 900; color: #1e293b; }
+  tr.hl td { background: #fff7ed; }
+  .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 4mm; }
+  .hb { background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 3mm; padding: 3.5mm 4mm; }
+  .hb .v { font-size: 23pt; font-weight: 900; color: #ea580c; line-height: 1.05; }
+  .hb .l { font-size: 12pt; font-weight: 800; color: #7c2d12; margin-top: 1.5mm; line-height: 1.25; }
+  .chart { width: 100%; height: auto; display: block; margin-top: 3mm; }
+
+  /* impact grid */
+  .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 1mm; }
+  .ib { background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 3mm; padding: 4mm; display: flex; gap: 3mm; align-items: flex-start; }
+  .ib .ic { width: 9mm; height: 9mm; color: #ea580c; flex: none; }
+  .ib b { font-size: 14pt; font-weight: 900; line-height: 1.18; color: #1e293b; }
+  .ib span { font-size: 11.5pt; color: #64748b; line-height: 1.25; display: block; margin-top: 1mm; }
+
+  .takeaway { display: grid; grid-template-columns: 16mm 1fr; gap: 4mm; align-items: start; margin-top: 2mm; }
+  .takeaway .ic { width: 16mm; height: 16mm; color: #ea580c; }
+  .takeaway p { font-size: 18pt; font-weight: 800; line-height: 1.3; color: #1e293b; }
+
+  .footer { display: flex; align-items: center; justify-content: space-between; padding: 0 3mm; font-size: 12pt; font-weight: 800; color: #78716c; border-top: 1.5px solid #e7e5e4; }
+  .footer b { color: #ea580c; }
+
+  /* DENSITY PASS */
+  .brand b{font-size:26pt} .brand span{font-size:14pt}
+  .pill-o,.slot{font-size:16pt;padding:3mm 6.5mm}
+  .title h1{font-size:34pt} .title .sub{font-size:16pt}
+  .sec b{font-size:19pt} .sec .n{font-size:14pt;width:11mm;height:11mm}
+  .sec{margin-bottom:6mm;padding:2mm 5mm 2mm 2mm}
+  .lead{font-size:23pt}
+  p,li{font-size:20pt} .tiny{font-size:16pt} .note{font-size:16pt}
+  .callout{font-size:18pt;padding:5mm 5.5mm;margin-top:5mm}
+  .iico{width:15mm;height:15mm} .iico .ic{width:9mm;height:9mm}
+  .irow{grid-template-columns:15mm 1fr;gap:4mm;margin-top:5mm}
+  .irow b{font-size:21pt} .irow span{font-size:18pt}
+  .fpill{font-size:17pt;padding:2.5mm 5mm}
+  .feature{font-size:18pt;margin-top:3.5mm} .feature .ic{width:7mm;height:7mm}
+  .eight{gap:3.5mm} .epill{padding:3mm 4mm} .letter{width:12mm;height:12mm;font-size:16pt}
+  .epill .name{font-size:19pt} .epill .desc{font-size:16pt}
+  .node{padding:5.5mm 2mm} .node b{font-size:18pt} .node span{font-size:15pt}
+  .loop{font-size:18pt;padding:3.5mm 5mm;margin-top:5mm}
+  .steps{gap:4mm} .step{padding:5mm} .step .sn{font-size:14pt}
+  .step b{font-size:19pt} .step span{font-size:16pt}
+  .half{padding:5mm} .half b{font-size:19pt} .half p{font-size:16pt}
+  .plus{font-size:34pt}
+  th{font-size:16pt;padding:3.2mm 3.5mm} td{font-size:18pt;padding:3.4mm 3.5mm}
+  .hb{padding:5mm} .hb .v{font-size:28pt} .hb .l{font-size:16pt}
+  .impact{gap:4mm} .ib{padding:5mm} .ib b{font-size:18pt} .ib span{font-size:15pt}
+  .takeaway p{font-size:23pt}
+  .footer{font-size:15pt}
+  /* DENSITY PASS 2 */
+  .brand b{font-size:29pt} .brand span{font-size:15pt}
+  .pill-o,.slot{font-size:18pt}
+  .title h1{font-size:36pt} .title .sub{font-size:18pt}
+  .sec b{font-size:22pt} .sec .n{font-size:16pt}
+  .lead{font-size:27pt}
+  p,li{font-size:24pt} .tiny{font-size:19pt} .note{font-size:19pt}
+  .callout{font-size:21pt;padding:6mm 6mm;margin-top:6mm}
+  .irow b{font-size:25pt} .irow span{font-size:22pt}
+  .fpill{font-size:20pt;padding:3mm 5.5mm}
+  .feature{font-size:21pt}
+  .epill .name{font-size:23pt} .epill .desc{font-size:19pt} .letter{font-size:19pt}
+  .iico{width:17mm;height:17mm} .iico .ic{width:10mm;height:10mm}
+  .irow{grid-template-columns:17mm 1fr;gap:4.5mm;margin-top:6mm}
+  .node b{font-size:21pt} .node span{font-size:18pt}
+  .loop{font-size:21pt;padding:4.5mm 6mm}
+  .step .sn{font-size:16pt} .step b{font-size:22pt} .step span{font-size:19pt}
+  .half b{font-size:22pt} .half p{font-size:19pt}
+  th{font-size:18pt;padding:4mm 4mm} td{font-size:21pt;padding:4.2mm 4mm}
+  .hb .v{font-size:33pt} .hb .l{font-size:19pt}
+  .ib b{font-size:21pt} .ib span{font-size:18pt}
+  .takeaway p{font-size:27pt}
+  .footer{font-size:17pt}
+  .chart text{font-size:18px}
+
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="torch" viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/><circle cx="12" cy="12" r="4.2"/><path d="M12 9.6 12.9 11.2 14.6 12 12.9 12.8 12 14.4 11.1 12.8 9.4 12 11.1 11.2Z"/></symbol>
+  <symbol id="chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 12 3-9 2 5 2-3h5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9M5.5 15A7 7 0 0 0 18 17.5L20 15"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 1.9V18h5.4v-2.3c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="rocket" viewBox="0 0 24 24"><path d="M14 4c3.5.5 6 3 6 6l-5 5H9L4 10c.5-3.5 3-6 6-6h4ZM9 15l-2 5 5-2"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+  <symbol id="molecule" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6 7 4.5 3.5M18 7l-4.5 3.5M6.5 18l4-4M17.5 18l-4-4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="graph" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.7 7.4 10.7 16M17.3 7.4 13.3 16M7 6h10"/></symbol>
+  <symbol id="train" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V5h10v4M7 14h.01M17 14h.01M8 20v2M16 20v2"/></symbol>
+  <symbol id="eval" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M11 16V5M16 16v-5M21 16v-8"/></symbol>
+</svg>
+
+<div class="sheet">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="ic"><use href="#torch"/></svg></div>
+      <div><b>Avishkar 2026</b><span>Maharashtra State Inter-University Research Convention · University of Mumbai</span></div>
+    </div>
+    <div class="metas">
+      <span class="pill-o">Category C5</span>
+      <span class="pill-o">Level UG</span>
+      <span class="slot">Slot No.: ____________</span>
+    </div>
+  </div>
+
+  <div class="title">
+    <div>
+      <h1>Adaptive Continual Learning of Graph Neural Network Decoders for Quantum Error Correction Under <em>Noise Drift</em></h1>
+      <div class="sub">Gaurav Patil* · Ojas Neve · Sahil Powar · Saachi Sawant &nbsp;|&nbsp; Dept. of AI &amp; ML, SIES Graduate School of Technology, Mumbai &nbsp;|&nbsp; *Corresponding author</div>
+    </div>
+    <div class="chipbox"><svg class="ic"><use href="#chip"/></svg><span>QEC CHIP</span></div>
+  </div>
+
+  <main class="main">
+
+    <!-- ============ COLUMN 1 ============ -->
+    <div class="col">
+
+      <section class="card" style="height:220mm;">
+        <div class="sec"><span class="n">1</span><b>Motivation &amp; Problem</b></div>
+        <p class="lead">Real quantum hardware is <b>noisy and non-stationary</b>. Error rates and qubit defects drift over time, causing deep decoders to suffer catastrophic forgetting.</p>
+        <div class="irow"><div class="iico"><svg class="ic"><use href="#wave"/></svg></div><div><b>Temporal Noise Drift</b><span>Error rate p shifts dynamically (p = 0.020 → 0.001).</span></div></div>
+        <div class="irow"><div class="iico"><svg class="ic"><use href="#grid"/></svg></div><div><b>Spatial Defect Drift</b><span>Localized physical qubit defects migrate across the 2D lattice.</span></div></div>
+        <div class="irow"><div class="iico"><svg class="ic"><use href="#refresh"/></svg></div><div><b>Catastrophic Forgetting</b><span>Retraining on drifted noise erases accuracy on past calibration states.</span></div></div>
+        <div class="callout"><b>Research gap.</b> No decoder simultaneously delivers fast inference, drift adaptation, and retention of past operating regimes.</div>
+      </section>
+
+      <section class="card" style="height:190mm;">
+        <div class="sec"><span class="n">2</span><b>Key Idea &amp; Goal</b></div>
+        <div class="irow"><div class="iico"><svg class="ic"><use href="#bulb"/></svg></div><div><b>Key Idea</b><span>A continual learning framework for QEC that adapts to noise drift while strictly retaining past knowledge.</span></div></div>
+        <div class="irow"><div class="iico"><svg class="ic"><use href="#target"/></svg></div><div><b>Target Goal</b><span>An adaptive, robust, distance-generalizable neural decoder for rotated surface codes under circuit-level Stim noise.</span></div></div>
+        <div class="callout plain"><b>Hypothesis.</b> The <b>direction</b> of drift — not drift alone — determines whether a neural decoder forgets.</div>
+        <div class="pills"><span class="fpill">Adaptive</span><span class="fpill">Robust</span><span class="fpill">Distance-generalizable</span><span class="fpill">10-seed verified</span></div>
+      </section>
+
+      <section class="card" style="height:404mm;">
+        <div class="sec"><span class="n">3</span><b>8D Tanner Graph Representation</b></div>
+        <p class="tiny" style="margin-bottom:3mm;">Every stabilizer check and data qubit is embedded with eight features drawn from real Stim lattice coordinates.</p>
+        <div class="eight">
+          <div class="epill"><span class="letter">p</span><span class="name">Error probability</span><span class="desc">physical noise rate</span></div>
+          <div class="epill"><span class="letter">s</span><span class="name">Syndrome bit (0/1)</span><span class="desc">measurement outcome</span></div>
+          <div class="epill"><span class="letter">x</span><span class="name">x-coordinate</span><span class="desc">normalized</span></div>
+          <div class="epill"><span class="letter">y</span><span class="name">y-coordinate</span><span class="desc">normalized</span></div>
+          <div class="epill"><span class="letter">t</span><span class="name">Node type</span><span class="desc">variable / check</span></div>
+          <div class="epill"><span class="letter">d</span><span class="name">Boundary distance</span><span class="desc">normalized</span></div>
+          <div class="epill"><span class="letter">w</span><span class="name">Stabilizer weight</span><span class="desc">support size</span></div>
+          <div class="epill"><span class="letter">r</span><span class="name">Round index</span><span class="desc">normalized time</span></div>
+        </div>
+        <div class="callout plain"><b>d = 3 lattice.</b> 9 data qubits + 8 stabilizer checks = 17 nodes; vectorized PyG construction in &lt; 3 s per 20,000 shots.</div>
+        <div class="flow" style="margin-top:5mm;">
+          <div class="node"><b>Stim circuit</b><span>syndrome rounds</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><b>Syndrome history</b><span>r = 3 / r = 5</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><b>8D graph</b><span>PyG tensors</span></div>
+        </div>
+        <div class="pills"><span class="fpill">Real coordinates</span><span class="fpill">Check-type flag</span><span class="fpill">Round index</span></div>
+      </section>
+
+    </div>
+
+    <!-- ============ COLUMN 2 ============ -->
+    <div class="col">
+
+      <section class="card" style="height:200mm;">
+        <div class="sec"><span class="n">4</span><b>Overall Framework</b></div>
+        <div class="flow">
+          <div class="node"><svg class="ic"><use href="#chip"/></svg><b>Surface Code</b><span>Stim circuit simulation</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><svg class="ic"><use href="#graph"/></svg><b>Tanner Graph</b><span>8D node features</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><svg class="ic"><use href="#train"/></svg><b>GNN Decoder</b><span>Adaptive &amp; continual</span></div>
+        </div>
+        <div class="loop">↺ Continual Learning · Topology-Aware Rehearsal + EWC</div>
+        <div class="callout plain"><b>Noise model.</b> Stim <b>rotated_memory_x</b> with depolarizing gates plus readout/reset flips; hook errors arise implicitly. No crosstalk claim.</div>
+        <div class="tiny" style="margin-top:3mm;">Circuit-level syndromes → graph → decoder → logical observable feedback across drifting noise regimes.</div>
+      </section>
+
+      <section class="card" style="height:205mm;">
+        <div class="sec"><span class="n">5</span><b>Methodology Pipeline</b></div>
+        <div class="steps">
+          <div class="step"><div class="sn">STEP 01 · DATA</div><b>Dataset Generation</b><span>Stim circuit noise across p = 0.001–0.020; epoch-level resampling of 50,000 shots.</span></div>
+          <div class="step"><div class="sn">STEP 02 · GRAPH</div><b>Graph Construction</b><span>Vectorized 8D Tanner graph in &lt; 3 s per 20,000 shots.</span></div>
+          <div class="step"><div class="sn">STEP 03 · TRAIN</div><b>Training</b><span>GNN + TAR + EWC; ~1.2 s per epoch on GPU with dynamic VRAM batching.</span></div>
+          <div class="step"><div class="sn">STEP 04 · TEST</div><b>Evaluation</b><span>10-seed matrix with Wilcoxon signed-rank tests and Bonferroni correction.</span></div>
+        </div>
+        <div class="callout"><b>Determinism.</b> Fixed Python / NumPy / PyTorch / DataLoader seeds; cosine annealing; balanced-accuracy early stopping.</div>
+      </section>
+
+      <section class="card" style="height:205mm;">
+        <div class="sec"><span class="n">6</span><b>Model Architecture</b><span class="mini">Equivariant HGNN</span></div>
+        <div class="flow">
+          <div class="node"><b>Input Lattice</b><span>8D nodes</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><b>GNN Layer</b><span>GATv2 encoder</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><b>D4 Pooling</b><span>symmetry readout</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><b>GRU</b><span>temporal state</span></div>
+          <svg class="arrow"><use href="#arrow"/></svg>
+          <div class="node"><b>Observable</b><span>logical class</span></div>
+        </div>
+        <div class="feature"><svg class="ic"><use href="#check"/></svg> Captures lattice symmetries</div>
+        <div class="feature"><svg class="ic"><use href="#check"/></svg> Models temporal drift across rounds</div>
+        <div class="feature"><svg class="ic"><use href="#check"/></svg> Retains past knowledge under TAR</div>
+        <div class="callout plain"><b>Ablation (5 seeds).</b> Equivariant pooling 90.89% ± 1.91 vs plain 87.09% ± 3.58 balanced accuracy at d = 3 — ~47% smaller spread.</div>
+      </section>
+
+      <section class="card" style="height:197mm;">
+        <div class="sec"><span class="n">7</span><b>Continual Learning Strategy</b></div>
+        <div class="split">
+          <div class="half"><b>Topology-Aware Rehearsal</b><p>Rehearses representative syndromes selected by lattice boundary topology and defect regions; 500-graph replay buffer.</p></div>
+          <div class="plus">+</div>
+          <div class="half"><b>Elastic Weight Consolidation</b><p>Preserves important parameters using the Fisher information matrix; penalty computed on a class-balanced noise mixture.</p></div>
+        </div>
+        <div class="callout plain" style="margin-top:4mm;"><b>Result.</b> Low → High drift: +0.45 pp retention (positive backward transfer). High → Low drift: 5.01% ± 5.97% forgetting, Wilcoxon p = 0.0039.</div>
+        <div class="pills"><span class="fpill">500-graph replay</span><span class="fpill">Fisher on balanced noise</span><span class="fpill">MAS: future work</span></div>
+      </section>
+
+    </div>
+
+    <!-- ============ COLUMN 3 ============ -->
+    <div class="col">
+
+      <section class="card" style="height:500mm;">
+        <div class="sec"><span class="n">8</span><b>Experimental Results</b><span class="mini">10-seed verified</span></div>
+        <table>
+          <tr><th>Decoder / setting</th><th>Balanced accuracy</th></tr>
+          <tr class="hl"><td>MWPM baseline (d = 7)</td><td>99.56 ± 0.29%</td></tr>
+          <tr><td>Equivariant HGNN (d = 3)</td><td>90.89 ± 1.91%</td></tr>
+          <tr><td>Plain HGNN (d = 3)</td><td>87.09 ± 3.58%</td></tr>
+          <tr><td>Temporal-First GRU (d = 5)</td><td>81.40%</td></tr>
+          <tr><td>Neural-MWPM hybrid (d = 5)</td><td>83.32 ± 8.98%</td></tr>
+          <tr><td>Zero-shot transfer (d = 3 → 5)</td><td>83.85%</td></tr>
+        </table>
+        <div class="highlights">
+          <div class="hb"><div class="v">5.01% ± 5.97%</div><div class="l">High → Low drift forgetting · Wilcoxon p = 0.0039</div></div>
+          <div class="hb"><div class="v">p = 0.998</div><div class="l">Spatial defect drift · no significant forgetting (−6.12% ± 4.34%)</div></div>
+        </div>
+        <svg class="chart" viewBox="0 0 600 250" aria-label="Accuracy across drift stages">
+          <rect x="0" y="0" width="600" height="250" fill="#fff"/>
+          <text x="6" y="18" font-size="17" font-weight="800" fill="#1e293b" font-family="Plus Jakarta Sans, sans-serif">Continual Learning: Accuracy Across Drift Stages</text>
+          <line x1="55" y1="205" x2="585" y2="205" stroke="#e7e5e4" stroke-width="2"/>
+          <line x1="55" y1="40" x2="55" y2="205" stroke="#e7e5e4" stroke-width="2"/>
+          <g font-size="13" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif">
+            <text x="18" y="48">100</text><text x="24" y="103">97.5</text><text x="24" y="158">95</text><text x="30" y="209">92.5</text>
+          </g>
+          <g stroke="#f2ece4" stroke-width="1">
+            <line x1="55" y1="45" x2="585" y2="45"/><line x1="55" y1="100" x2="585" y2="100"/><line x1="55" y1="155" x2="585" y2="155"/>
+          </g>
+          <polyline points="55,58 161,57 267,57 373,58 479,58 585,58" fill="none" stroke="#ea580c" stroke-width="3.5"/>
+          <polyline points="55,67 161,66 267,65 373,64 479,63 585,62" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+          <g fill="#ea580c"><circle cx="55" cy="58" r="4"/><circle cx="161" cy="57" r="4"/><circle cx="267" cy="57" r="4"/><circle cx="373" cy="58" r="4"/><circle cx="479" cy="58" r="4"/><circle cx="585" cy="58" r="4"/></g>
+          <g fill="#16a34a"><circle cx="55" cy="67" r="4"/><circle cx="161" cy="66" r="4"/><circle cx="267" cy="65" r="4"/><circle cx="373" cy="64" r="4"/><circle cx="479" cy="63" r="4"/><circle cx="585" cy="62" r="4"/></g>
+          <g font-size="13" fill="#64748b" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif"><text x="55" y="225">P0</text><text x="161" y="225">P1</text><text x="267" y="225">P2</text><text x="373" y="225">P3</text><text x="479" y="225">P4</text><text x="585" y="225">P5</text></g>
+        </svg>
+        <div class="tiny" style="margin-top:2mm;">Six-stage curriculum p = 0.001 → 0.020: source accuracy 97.06% → 97.46%; retention ≈ 99.8%. Orange = retention, green = source accuracy.</div>
+        <table style="margin-top:4mm;">
+          <tr><th>Additional evidence</th><th>Verified value</th></tr>
+          <tr><td>MWPM 1-bit flip, d = 5</td><td>0.44% → 29.90% LER</td></tr>
+          <tr><td>Batched throughput, B = 256</td><td>6,305 shots/s · 22.7 MB</td></tr>
+          <tr><td>Neural decoder at d = 7</td><td>50.00% collapse (open)</td></tr>
+        </table>
+      </section>
+
+      <section class="card" style="height:180mm;">
+        <div class="sec"><span class="n">9</span><b>Impact &amp; Future Scope</b></div>
+        <div class="impact">
+          <div class="ib"><svg class="ic"><use href="#chip"/></svg><div><b>More Reliable Quantum Computers</b><span>Fault-tolerant decoding under realistic noise.</span></div></div>
+          <div class="ib"><svg class="ic"><use href="#wave"/></svg><div><b>Adaptation to Real Hardware Drift</b><span>Online recalibration without pausing algorithms.</span></div></div>
+          <div class="ib"><svg class="ic"><use href="#rocket"/></svg><div><b>Scalable to Larger Codes</b><span>d ≥ 7 requires new attention structure.</span></div></div>
+          <div class="ib"><svg class="ic"><use href="#molecule"/></svg><div><b>Extension to Other QEC Codes</b><span>Hypergraph decoders beyond surface codes.</span></div></div>
+        </div>
+        <div class="callout"><b>Next.</b> Check-type-conditioned group pooling; per-round temporal encoder; hardware-in-the-loop p50/p99 latency.</div>
+      </section>
+
+      <section class="card" style="height:134mm;">
+        <div class="sec"><span class="n">10</span><b>Conclusion</b></div>
+        <div class="takeaway"><svg class="ic"><use href="#target"/></svg><p>An adaptive, continual GNN decoder for QEC that is robust to non-stationary drift, retains past knowledge, and improves on standard fine-tuning in the tested settings.</p></div>
+        <div class="pills" style="margin-top:5mm;"><span class="fpill">Positive backward transfer</span><span class="fpill">5.01% High→Low forgetting</span><span class="fpill">83.85% zero-shot</span></div>
+        <div class="note">Headline continual-learning results use 10 seeds; the equivariant ablation uses 5 seeds. Neural decoders remain below MWPM at d = 7.</div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <div class="footer">
+    <span><b>AAVISHKAR 2026</b> · Category C5 · Undergraduate</span>
+    <span>Simulations: Stim + PyMatching · Prototype: RTX 3050 (6 GB), batched B = 256</span>
+    <span>Adaptive CL of GNN/HGNN Decoders for QEC</span>
+  </div>
+
+</div>
+</body>
+</html>
